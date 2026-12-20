@@ -1,0 +1,55 @@
+<h1>Rezerwacja zasobu</h1>
+
+<% if (savedDraft) { %><p class="ok">Zapisano szkic w ciasteczku.</p><% } %>
+<% if (error) { %><p class="err"><%= error %></p><% } %>
+
+<form action="<%= session.user ? '/visits' : '/visits/draft' %>" method="POST" class="form">
+  <label for="resourceId">Zasób:</label>
+  <select id="resourceId" name="resourceId" required>
+    <% resources.forEach((r) => { %>
+      <option value="<%= r._id %>" <%= draft && draft.resourceId === String(r._id) ? "selected" : "" %>>
+        <%= r.name %> (<%= r.type %>)
+      </option>
+    <% }) %>
+  </select>
+
+  <label for="startAt">Od (data i godzina):</label>
+  <input id="startAt" type="datetime-local" name="startAt" value="<%= draft ? draft.startAt : '' %>" required />
+
+  <label for="endAt">Do (data i godzina):</label>
+  <input id="endAt" type="datetime-local" name="endAt" value="<%= draft ? draft.endAt : '' %>" required />
+
+  <label for="notes">Notatka:</label>
+  <input id="notes" type="text" name="notes" placeholder="Notatka" value="<%= draft ? draft.notes : '' %>" />
+
+  <button type="submit"><%= session.user ? "Zarezerwuj" : "Zapisz szkic" %></button>
+</form>
+
+<h2>Zajęte terminy</h2>
+<ul>
+  <% allReservations.forEach((item, index) => { %>
+    <li>
+      Rezerwacja <%= index + 1 %> — <strong><%= item.resourceName %></strong>:
+      <%= new Date(item.startAt).toLocaleString("pl-PL") %>
+      do
+      <%= new Date(item.endAt).toLocaleString("pl-PL") %>
+    </li>
+  <% }) %>
+</ul>
+
+<% if (session.user) { %>
+  <h2>Moje rezerwacje</h2>
+  <ul>
+    <% reservations.forEach((item) => { %>
+      <li>
+        <strong><%= item.resourceName %></strong>:
+        <%= new Date(item.startAt).toLocaleString("pl-PL") %>
+        do
+        <%= new Date(item.endAt).toLocaleString("pl-PL") %>
+        <form action="/visits/<%= item._id %>/delete" method="POST" class="inline">
+          <button type="submit">Usuń</button>
+        </form>
+      </li>
+    <% }) %>
+  </ul>
+<% } %>
