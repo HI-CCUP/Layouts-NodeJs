@@ -1,4 +1,5 @@
 const express = require("express");
+const { requireAuth } = require("../middleware/requireAuth");
 const router = express.Router();
 const {
   showNewVisit,
@@ -7,6 +8,7 @@ const {
   removeVisit,
 } = require("../controllers/reservationConrtroller");
 
+router.post("/", requireAuth, createVisit);
 router.get("/new", showNewVisit);
 router.post("/draft", saveDraft);
 router.post("/", createVisit);

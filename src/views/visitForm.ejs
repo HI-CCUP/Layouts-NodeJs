@@ -1,6 +1,6 @@
 <h1>Rezerwacja zasobu</h1>
 
-<% if (savedDraft) { %><p class="ok">Zapisano szkic w ciasteczku.</p><% } %>
+<% if (savedDraft) { %><p>Zapisano szkic w ciasteczku.</p><% } %>
 <% if (error) { %><p class="err"><%= error %></p><% } %>
 
 <form action="<%= session.user ? '/visits' : '/visits/draft' %>" method="POST" class="form">

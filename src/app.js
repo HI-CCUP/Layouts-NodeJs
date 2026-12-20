@@ -4,6 +4,7 @@ const cookieParser = require("cookie-parser");
 const layouts = require("express-ejs-layouts");
 const path = require("path");
 const { connectDb } = require("./data/db");
+const { attachLocals } = require("./middleware/locals");
 
 const app = express();
 
@@ -25,21 +26,7 @@ app.use(
   })
 );
 
-app.use((req, res, next) => {
-  res.locals.session = req.session;
-  res.locals.theme = req.cookies.theme === "dark" ? "dark" : "light";
-
-  let draft = null;
-  if (req.cookies.visitDraft) {
-    try {
-      draft = JSON.parse(req.cookies.visitDraft);
-    } catch (_) {
-      draft = null;
-    }
-  }
-  res.locals.draft = draft;
-  next();
-});
+app.use(attachLocals);
 
 app.get("/", (req, res) => {
   res.redirect("/visits/new");
