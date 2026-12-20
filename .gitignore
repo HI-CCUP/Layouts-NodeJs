@@ -1,0 +1,25 @@
+# Zależności
+node_modules/
+
+# Zmienne środowiskowe
+.env
+.env.*
+!.env.example
+
+# Pliki wynikowe i testy
+dist/
+build/
+coverage/
+
+# Logi
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# System i edytory
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
